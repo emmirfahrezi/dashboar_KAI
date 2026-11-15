@@ -10,6 +10,7 @@ import { ModesCharts } from "./modes-charts";
 import { DataTableSection } from "./data-table-section";
 import { InsightsSection } from "./insights-section";
 import { DataSourceSection } from "./data-source-section";
+import { AlertRulesSection } from "./alert-rules-section";
 import { DashboardFooter } from "./dashboard-footer";
 import {
   Sparkles,
@@ -69,10 +70,13 @@ export function DashboardShell() {
               {/* Notification Bell Button */}
               <button
                 type="button"
+                onClick={() => setActiveTab("alerts")}
                 className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white border border-slate-200/80 shadow-2xs text-slate-600 hover:bg-slate-50 transition-all"
-                aria-label="Pemberitahuan"
+                aria-label="Pusat Rule Alert & Log"
+                title="Pusat Rule Alert, Action, Recipient & Exception Log"
               >
                 <Bell className="h-4 w-4" />
+                <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
                 <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-rose-500" />
               </button>
 
@@ -156,16 +160,16 @@ export function DashboardShell() {
                 <Info className="h-3 w-3" />
               </div>
               <span className="leading-relaxed">
-                <strong>Catatan:</strong> Rata-rata di tahun 2015–2026 menunjukkan tren kenaikan, dengan lonjakan signifikan pada tahun 2023–2024.
+                <strong>Rule Alert Aktif:</strong> Terdeteksi lonjakan kapasitas puncak pada Juli (48,90 Jt) & Oktober (47,10 Jt). Setiap tindakan (<em>Action</em>) dan pengecualian (<em>Exception</em>) wajib dicatat ke Audit Log.
               </span>
             </div>
 
             <button
               type="button"
-              onClick={() => setActiveTab("explore")}
+              onClick={() => setActiveTab("alerts")}
               className="inline-flex items-center gap-1 text-xs font-bold text-[#173e30] hover:underline self-end sm:self-auto shrink-0"
             >
-              <span>Lihat Detail</span>
+              <span>Kelola Rule Alert & Log</span>
               <ArrowRight className="h-3 w-3" />
             </button>
           </div>
@@ -213,6 +217,9 @@ export function DashboardShell() {
               {/* Charts Row (Left: Perjalanan Penumpang, Right: Pertumbuhan YoY) */}
               <AnnualCharts />
 
+              {/* Rule Alert, Action, Recipient & Mandatory Exception Logging */}
+              <AlertRulesSection />
+
               {/* BPS WebAPI Status Card & Reference */}
               <DataSourceSection />
             </div>
@@ -255,7 +262,14 @@ export function DashboardShell() {
             </div>
           )}
 
-          {/* Tab 4: Pengaturan & Sumber Data */}
+          {/* Tab 4: Rule Alert & Exception Audit Log */}
+          {activeTab === "alerts" && (
+            <div className="space-y-6">
+              <AlertRulesSection />
+            </div>
+          )}
+
+          {/* Tab 5: Pengaturan & Sumber Data */}
           {activeTab === "settings" && (
             <div className="space-y-6">
               <div className="pt-1">

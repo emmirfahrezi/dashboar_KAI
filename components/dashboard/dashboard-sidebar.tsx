@@ -11,10 +11,11 @@ import {
   Info,
   ChevronDown,
   X,
+  BellRing,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type SidebarTab = "dashboard" | "reports" | "explore" | "settings";
+export type SidebarTab = "dashboard" | "reports" | "explore" | "alerts" | "settings";
 
 interface DashboardSidebarProps {
   activeTab: SidebarTab;
@@ -52,6 +53,11 @@ export function DashboardSidebar({
       id: "explore",
       label: "Eksplorasi Data",
       icon: <Search className="h-4 w-4" />,
+    },
+    {
+      id: "alerts",
+      label: "Rule Alert & Log",
+      icon: <BellRing className="h-4 w-4" />,
     },
     {
       id: "settings",
@@ -130,7 +136,12 @@ export function DashboardSidebar({
                   <span className={isActive ? "text-[#5fe0b0]" : "text-[#7da394]"}>
                     {item.icon}
                   </span>
-                  <span>{item.label}</span>
+                  <span className="flex-1">{item.label}</span>
+                  {item.id === "alerts" && (
+                    <span className="rounded-full bg-rose-500/20 border border-rose-400/30 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-300">
+                      Rule
+                    </span>
+                  )}
                 </button>
               );
             })}
