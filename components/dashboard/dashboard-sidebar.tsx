@@ -12,10 +12,11 @@ import {
   ChevronDown,
   X,
   BellRing,
+  Compass,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type SidebarTab = "dashboard" | "reports" | "explore" | "alerts" | "settings";
+export type SidebarTab = "dashboard" | "reports" | "explore" | "decisions" | "alerts" | "settings";
 
 interface DashboardSidebarProps {
   activeTab: SidebarTab;
@@ -53,6 +54,11 @@ export function DashboardSidebar({
       id: "explore",
       label: "Eksplorasi Data",
       icon: <Search className="h-4 w-4" />,
+    },
+    {
+      id: "decisions",
+      label: "Dukungan Keputusan",
+      icon: <Compass className="h-4 w-4" />,
     },
     {
       id: "alerts",
@@ -137,6 +143,11 @@ export function DashboardSidebar({
                     {item.icon}
                   </span>
                   <span className="flex-1">{item.label}</span>
+                  {item.id === "decisions" && (
+                    <span className="rounded-full bg-[#5fe0b0]/15 border border-[#5fe0b0]/30 px-1.5 py-0.5 text-[9px] font-extrabold text-[#5fe0b0]">
+                      DSS
+                    </span>
+                  )}
                   {item.id === "alerts" && (
                     <span className="rounded-full bg-rose-500/20 border border-rose-400/30 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-300">
                       Rule

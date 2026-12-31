@@ -101,6 +101,19 @@ const INITIAL_RULES: AlertRuleItem[] = [
     exceptionRule: "Wajib catat jadwal pengecualian (maintenance window) agar tidak mengganggu jadwal kereta reguler.",
     lastUpdated: "2026-10-30 16:45 WIB",
   },
+  {
+    id: "RULE-05",
+    alertName: "Target Volume Tidak Tercapai (Target Shortfall Alert)",
+    metricScope: "Capaian Target Bulanan / YTD",
+    condition: "Realisasi < 90% Target (Warning) atau < 85% Target (Critical)",
+    currentValue: "Terpantau Aman (Realisasi Okt: 104,7% vs Target 45,0 Jt)",
+    action: "Audit okupansi rute cabang, evaluasi ketepatan waktu (OTP), rilis promo tarif off-peak & efisiensi formasi rangkaian (right-sizing).",
+    recipient: "Divisi Niaga & Direktorat Operasi (niaga@kai.id; eskalasi Direksi)",
+    severity: "critical",
+    status: "normal",
+    exceptionRule: "Exception berlaku bila kekurangan target disebabkan faktor hari kalender (Februari 28 hari), force majeure/bencana jalur rel, atau penutupan proyek revitalisasi stasiun.",
+    lastUpdated: "2026-10-31 08:30 WIB",
+  },
 ];
 
 const INITIAL_LOGS: AuditLogEntry[] = [
@@ -565,6 +578,12 @@ export function AlertRulesSection() {
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
                           <AlertTriangle className="h-3 w-3 text-amber-600" />
                           Exception Berlaku (Tercatat)
+                        </span>
+                      )}
+                      {rule.status === "normal" && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                          <CheckCircle2 className="h-3 w-3 text-[#145d47]" />
+                          Terpantau Aman (Siaga)
                         </span>
                       )}
                     </div>

@@ -11,6 +11,7 @@ import { DataTableSection } from "./data-table-section";
 import { InsightsSection } from "./insights-section";
 import { DataSourceSection } from "./data-source-section";
 import { AlertRulesSection } from "./alert-rules-section";
+import { DecisionSupportSection } from "./decision-support-section";
 import { DashboardFooter } from "./dashboard-footer";
 import {
   Sparkles,
@@ -217,6 +218,9 @@ export function DashboardShell() {
               {/* Charts Row (Left: Perjalanan Penumpang, Right: Pertumbuhan YoY) */}
               <AnnualCharts />
 
+              {/* Pusat Dukungan Keputusan (Operasional, Taktis & Strategis) */}
+              <DecisionSupportSection />
+
               {/* Rule Alert, Action, Recipient & Mandatory Exception Logging */}
               <AlertRulesSection />
 
@@ -262,7 +266,14 @@ export function DashboardShell() {
             </div>
           )}
 
-          {/* Tab 4: Rule Alert & Exception Audit Log */}
+          {/* Tab 4: Pusat Dukungan Keputusan (DSS) */}
+          {activeTab === "decisions" && (
+            <div className="space-y-6">
+              <DecisionSupportSection />
+            </div>
+          )}
+
+          {/* Tab 5: Rule Alert & Exception Audit Log */}
           {activeTab === "alerts" && (
             <div className="space-y-6">
               <AlertRulesSection />
