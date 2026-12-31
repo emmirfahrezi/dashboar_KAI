@@ -711,7 +711,7 @@ export function AlertRulesSection() {
                         {log.actionTaken}
                       </div>
                       {log.exceptionReason && (
-                        <div className="mt-1.5 border-l-2 border-[#f16623] pl-2.5 text-[11px] text-[#4b5563]">
+                        <div className="mt-1.5 rounded-md bg-[#f8f9fc] px-2.5 py-1.5 text-[11px] text-[#4b5563]">
                           <strong className="text-[#111827]">
                             Alasan Exception:
                           </strong>{" "}

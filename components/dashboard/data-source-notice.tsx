@@ -2,7 +2,7 @@ import React from "react";
 
 export function DataSourceNotice() {
   return (
-    <div className="rounded-lg border border-[#e2e6f0] border-l-4 border-l-[#2d2a70] bg-white px-4 py-3 text-xs text-[#374151]">
+    <div className="rounded-xl border border-[#e2e6f0] bg-white px-4 py-3 text-xs text-[#374151]">
       <strong className="font-semibold text-[#111827]">
         Catatan cakupan data:{" "}
       </strong>

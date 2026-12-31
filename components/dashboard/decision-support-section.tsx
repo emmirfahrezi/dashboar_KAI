@@ -501,16 +501,8 @@ export function DecisionSupportSection() {
               return (
                 <div
                   key={item.id}
-                  className={`relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#e2e6f0] bg-white p-4 pl-5 transition-colors hover:border-[#cfd5e5]`}
+                  className="flex flex-col justify-between rounded-lg border border-[#e2e6f0] bg-white p-4 transition-colors hover:border-[#cfd5e5]"
                 >
-                  {/* 3px Left Semantic Bar: KAI Navy for Increase, KAI Orange for Shortfall */}
-                  <div
-                    className={`absolute inset-y-0 left-0 w-[3px] ${
-                      isIncrease ? "bg-[#2d2a70]" : "bg-[#f16623]"
-                    }`}
-                    aria-hidden="true"
-                  />
-
                   <div className="space-y-2.5">
                     {/* Clean single-line typographic metadata + single status dot */}
                     <div className="flex items-center justify-between gap-2 text-[10px]">

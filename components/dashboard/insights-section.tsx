@@ -115,15 +115,17 @@ export function InsightsSection({ scope }: InsightsSectionProps) {
         {insights.map((item, idx) => (
           <div
             key={idx}
-            className={`rounded-xl border border-[#e2e6f0] border-l-[3px] bg-white p-4.5 ${
-              item.accent === "orange"
-                ? "border-l-[#f16623]"
-                : item.accent === "red"
-                ? "border-l-[#dc2626]"
-                : "border-l-[#2d2a70]"
-            }`}
+            className="rounded-xl border border-[#e2e6f0] bg-white p-4.5"
           >
-            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">
+            <div
+              className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                item.accent === "orange"
+                  ? "text-[#d9531e]"
+                  : item.accent === "red"
+                  ? "text-[#dc2626]"
+                  : "text-[#2d2a70]"
+              }`}
+            >
               {item.tag}
             </div>
             <h3 className="mt-1 text-sm font-bold text-[#111827]">

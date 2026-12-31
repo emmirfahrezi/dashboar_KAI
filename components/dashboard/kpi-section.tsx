@@ -65,7 +65,6 @@ export function KPISection({
               : "Tahun dasar seri historis"
           }
           deltaTone={growth >= 0 ? "positive" : "negative"}
-          accent="navy"
         />
 
         <KPICard
@@ -80,7 +79,6 @@ export function KPISection({
           value={`${peak2026.fullName} · ${formatNumber(peak2026.pass, 2)} Jt`}
           delta="Libur sekolah · Nov–Des belum rilis"
           deltaTone="orange"
-          accent="orange"
         />
 
         <KPICard
@@ -105,7 +103,6 @@ export function KPISection({
           label="Realisasi 2026 (s.d. Okt)"
           value={`${formatNumber(sum, 2)} Jt`}
           foot="Akumulasi 10 bulan tahun berjalan"
-          accent="navy"
         />
         <KPICard
           label="Rata-rata per Bulan"
@@ -118,7 +115,6 @@ export function KPISection({
           value={`${peak.fullName} · ${formatNumber(peak.pass, 2)} Jt`}
           delta="Tertinggi Jan–Okt (Libur Sekolah)"
           deltaTone="orange"
-          accent="orange"
         />
         <KPICard
           label="Bulan Terendah"
@@ -139,7 +135,6 @@ export function KPISection({
         label="Total Moda Rel (2024)"
         value={`${formatNumber(TOTAL_MODES_PASSENGERS, 2)} Jt`}
         foot="Cakupan luas 7 kategori rel nasional"
-        accent="navy"
       />
       <KPICard
         label="Moda Terbesar"
@@ -152,7 +147,6 @@ export function KPISection({
         value={`${formatNumber(jabodetabekShare, 1)}%`}
         delta="Melewati ambang 60% (RULE-03)"
         deltaTone="orange"
-        accent="orange"
         valueAccent
       />
       <KPICard

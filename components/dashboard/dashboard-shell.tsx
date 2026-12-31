@@ -148,8 +148,8 @@ export function DashboardShell() {
             </div>
           </header>
 
-          {/* Clean Operational Notice Strip (KAI Orange Left Rail Accent) */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-lg border border-[#e2e6f0] border-l-4 border-l-[#f16623] bg-white px-4 py-3 text-xs text-[#374151]">
+          {/* Clean Operational Notice Strip */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-xl border border-[#e2e6f0] bg-white px-4 py-3 text-xs text-[#374151]">
             <p className="leading-relaxed">
               <strong className="font-semibold text-[#111827]">
                 Peringatan Kapasitas 2026:

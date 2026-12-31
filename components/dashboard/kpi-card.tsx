@@ -8,7 +8,6 @@ interface KPICardProps {
   foot?: string;
   delta?: string;
   deltaTone?: "positive" | "negative" | "orange" | "neutral";
-  accent?: "navy" | "orange" | "none";
   valueAccent?: boolean;
 }
 
@@ -18,7 +17,6 @@ export function KPICard({
   foot,
   delta,
   deltaTone = "positive",
-  accent = "none",
   valueAccent = false,
 }: KPICardProps) {
   const toneColor = {
@@ -29,20 +27,7 @@ export function KPICard({
   }[deltaTone];
 
   return (
-    <Card className="relative overflow-hidden rounded-xl border border-[#e2e6f0] bg-white p-5">
-      {accent === "navy" && (
-        <div
-          className="absolute inset-x-0 top-0 h-[3px] bg-[#2d2a70]"
-          aria-hidden="true"
-        />
-      )}
-      {accent === "orange" && (
-        <div
-          className="absolute inset-x-0 top-0 h-[3px] bg-[#f16623]"
-          aria-hidden="true"
-        />
-      )}
-
+    <Card className="rounded-xl border border-[#e2e6f0] bg-white p-5">
       <div className="flex h-full flex-col justify-between gap-3">
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280]">

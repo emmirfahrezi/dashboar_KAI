@@ -197,7 +197,7 @@ export function MonthlyCharts() {
               highlightHighest={true}
               allowNegative={false}
             />
-            <div className="mt-4 rounded-lg border border-[#e2e6f0] border-l-4 border-l-[#2d2a70] bg-[#f8f9fc] p-3 text-xs text-[#4b5563]">
+            <div className="mt-4 rounded-lg border border-[#e2e6f0] bg-[#f8f9fc] p-3 text-xs text-[#4b5563]">
               <div className="font-bold text-[#111827]">Pola Musiman</div>
               <p className="mt-1 leading-relaxed">
                 {selectedYear === 2026
