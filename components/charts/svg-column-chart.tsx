@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { formatNumber, formatPercent } from "@/lib/utils";
 import { MonthlyRecord } from "@/types/dashboard";
-import { Crown, TrendingUp, TrendingDown } from "lucide-react";
+import { formatNumber, formatPercent } from "@/lib/utils";
 
 interface SvgColumnChartProps {
   data: MonthlyRecord[];
@@ -13,8 +12,8 @@ interface SvgColumnChartProps {
 
 export function SvgColumnChart({
   data,
-  height = 310,
-  width = 720,
+  height = 300,
+  width = 760,
 }: SvgColumnChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
@@ -26,25 +25,21 @@ export function SvgColumnChart({
     );
   }
 
-  // Padding
-  const padding = { top: 40, right: 20, bottom: 45, left: 52 };
+  const padding = { top: 40, right: 20, bottom: 42, left: 52 };
   const innerWidth = width - padding.left - padding.right;
   const innerHeight = height - padding.top - padding.bottom;
 
   const maxVal = Math.max(...data.map((d) => d.pass));
-  const yCeil = Math.ceil((maxVal * 1.15) / 10) * 10; // Round up to nearest 10
+  const yCeil = Math.ceil((maxVal * 1.15) / 10) * 10;
 
   const slotWidth = innerWidth / data.length;
-  const barWidth = Math.min(36, slotWidth * 0.68);
+  const barWidth = Math.min(36, slotWidth * 0.62);
 
   const getY = (val: number) => {
     return padding.top + innerHeight - (val / yCeil) * innerHeight;
   };
 
-  // 5 horizontal grid ticks
   const ticks = [0, yCeil * 0.25, yCeil * 0.5, yCeil * 0.75, yCeil];
-
-  // Find peak and biggest jump
   const peakItem = data.reduce((a, b) => (a.pass > b.pass ? a : b));
 
   return (
@@ -55,20 +50,6 @@ export function SvgColumnChart({
         role="img"
         aria-label="Grafik Batang Penumpang Bulanan"
       >
-        <defs>
-          <linearGradient id="barGradientBlueRegular" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#145d47" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#1e735a" stopOpacity="0.8" />
-          </linearGradient>
-          <linearGradient id="barGradientBluePeak" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0e261f" stopOpacity="1" />
-            <stop offset="100%" stopColor="#163f33" stopOpacity="0.95" />
-          </linearGradient>
-          <filter id="barShadowBlue" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2.5" floodColor="#0e261f" floodOpacity="0.18" />
-          </filter>
-        </defs>
-
         {/* Horizontal grid lines */}
         {ticks.map((tickVal, idx) => {
           const y = getY(tickVal);
@@ -79,23 +60,23 @@ export function SvgColumnChart({
                 y1={y}
                 x2={width - padding.right}
                 y2={y}
-                className="stroke-slate-200/70 dark:stroke-slate-800"
+                stroke={idx === 0 ? "#d8dce8" : "#eceef4"}
                 strokeDasharray={idx === 0 ? "none" : "3,3"}
                 strokeWidth="1"
               />
               <text
-                x={padding.left - 8}
+                x={padding.left - 10}
                 y={y + 3.5}
                 textAnchor="end"
-                className="fill-slate-400 dark:fill-slate-500 font-mono text-[10px]"
+                className="fill-[#9ca3af] font-mono text-[10px]"
               >
-                {Math.round(tickVal)}
+                {Math.round(tickVal)} Jt
               </text>
             </g>
           );
         })}
 
-        {/* Bars */}
+        {/* Vertical Columns */}
         {data.map((item, idx) => {
           const xSlotCenter = padding.left + idx * slotWidth + slotWidth / 2;
           const barX = xSlotCenter - barWidth / 2;
@@ -107,94 +88,89 @@ export function SvgColumnChart({
           return (
             <g
               key={idx}
-              className="cursor-pointer transition-all duration-150"
+              className="cursor-pointer"
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
-              {/* Highlight background on hover */}
               {isHovered && (
                 <rect
                   x={xSlotCenter - slotWidth / 2 + 2}
                   y={padding.top}
                   width={slotWidth - 4}
                   height={innerHeight}
-                  fill="#145d47"
-                  fillOpacity="0.08"
-                  rx="8"
+                  fill="#2d2a70"
+                  fillOpacity="0.05"
+                  rx="6"
                 />
               )}
 
-              {/* Peak indicator icon & badge above bar (static, clean & elegant) */}
+              {/* Clean static Peak marker — KAI Orange (#F16623) */}
               {isPeak && (
                 <g>
                   <rect
-                    x={xSlotCenter - 26}
-                    y={barY - 24}
-                    width="52"
+                    x={xSlotCenter - 24}
+                    y={barY - 22}
+                    width="48"
                     height="15"
-                    rx="7.5"
-                    fill="#0e261f"
-                    stroke="#2b5949"
-                    strokeWidth="1"
-                    className="shadow-xs"
+                    rx="4"
+                    fill="#f16623"
                   />
                   <text
                     x={xSlotCenter}
-                    y={barY - 13}
+                    y={barY - 11.5}
                     textAnchor="middle"
-                    fill="#5fe0b0"
-                    className="text-[8.5px] font-extrabold tracking-wider"
+                    fill="#ffffff"
+                    className="text-[8.5px] font-bold tracking-wider"
                   >
-                    ★ PUNCAK
+                    PUNCAK
                   </text>
                 </g>
               )}
 
-              {/* The Vertical Bar */}
+              {/* Bar */}
               <rect
                 x={barX}
                 y={barY}
                 width={barWidth}
                 height={Math.max(4, barH)}
-                rx="6"
+                rx="4"
                 fill={
                   isPeak
-                    ? "url(#barGradientBluePeak)"
+                    ? "#f16623"
                     : isHovered
-                    ? "#0e261f"
-                    : "url(#barGradientBlueRegular)"
+                    ? "#1f1d54"
+                    : "#2d2a70"
                 }
-                filter="url(#barShadowBlue)"
-                className="transition-all duration-200"
+                className="transition-colors duration-150"
               />
 
-              {/* Value label on top of bar */}
+              {/* Value label above bar */}
               <text
                 x={xSlotCenter}
-                y={isPeak ? barY - 29 : barY - 6}
+                y={isPeak ? barY - 27 : barY - 6}
                 textAnchor="middle"
-                className={`text-[10px] font-mono font-bold transition-colors ${
+                className={`text-[10px] font-mono font-semibold transition-colors ${
                   isPeak
-                    ? "fill-[#0e261f] font-extrabold"
+                    ? "fill-[#d9531e] font-bold"
                     : isHovered
-                    ? "fill-[#145d47]"
-                    : "fill-slate-600"
+                    ? "fill-[#2d2a70] font-bold"
+                    : "fill-[#6b7280]"
                 }`}
               >
                 {formatNumber(item.pass, 1)}
               </text>
 
-              {/* X-axis label (Month) */}
+              {/* Month label */}
               <text
                 x={xSlotCenter}
-                y={height - 18}
+                y={height - 16}
                 textAnchor="middle"
-                className={`text-[11px] font-semibold transition-colors ${
+                className={`text-[11px] transition-colors ${
                   isPeak
-                    ? "fill-[#0e261f] font-bold"
+                    ? "fill-[#d9531e] font-bold"
                     : isHovered
-                    ? "fill-[#145d47] font-bold"
-                    : "fill-slate-600"
+                    ? "fill-[#2d2a70] font-bold"
+                    : "fill-[#4b5563] font-medium"
                 }`}
               >
                 {item.m}
@@ -204,65 +180,50 @@ export function SvgColumnChart({
         })}
       </svg>
 
-      {/* Floating Hover Tooltip */}
+      {/* Clean Hover Tooltip */}
       {hoveredIdx !== null && (
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full transform rounded-xl border border-slate-200 bg-white/95 p-3 shadow-xl backdrop-blur-md transition-all duration-75"
+          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full transform rounded-lg border border-[#d8dce8] bg-white p-3 shadow-md"
           style={{
             left: `${
-              ((padding.left +
-                hoveredIdx * slotWidth +
-                slotWidth / 2) /
+              ((padding.left + hoveredIdx * slotWidth + slotWidth / 2) /
                 width) *
               100
             }%`,
             top: `${
-              (getY(data[hoveredIdx].pass) / height) * 100 - (data[hoveredIdx].isPeak ? 10 : 4)
+              (getY(data[hoveredIdx].pass) / height) * 100 -
+              (data[hoveredIdx].isPeak ? 10 : 4)
             }%`,
           }}
         >
-          <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
-            {data[hoveredIdx].isPeak && (
-              <Crown className="h-3.5 w-3.5 text-[#145d47] fill-[#145d47]" />
-            )}
-            <span>
-              {data[hoveredIdx].fullName} ({data[hoveredIdx].m})
-            </span>
+          <div className="text-xs font-bold text-[#111827]">
+            {data[hoveredIdx].fullName}
+            {data[hoveredIdx].isPeak ? " · Puncak" : ""}
           </div>
 
-          <div className="mt-1 font-mono text-sm font-extrabold text-[#145d47]">
+          <div className="mt-0.5 font-mono text-sm font-bold text-[#2d2a70] tabular-nums">
             {formatNumber(data[hoveredIdx].pass, 2)} juta penumpang
           </div>
 
-          {data[hoveredIdx].diffFromPrev !== null && data[hoveredIdx].diffFromPrev !== undefined ? (
-            <div className="mt-1.5 flex items-center gap-1 text-[11px]">
-              <span className="text-slate-500">vs bulan lalu:</span>
+          {data[hoveredIdx].diffFromPrev !== null &&
+          data[hoveredIdx].diffFromPrev !== undefined ? (
+            <div className="mt-1 text-[11px] text-[#6b7280]">
+              vs bulan lalu:{" "}
               <span
-                className={`inline-flex items-center font-bold ${
+                className={`font-mono font-semibold ${
                   data[hoveredIdx].diffFromPrev! >= 0
-                    ? "text-[#145d47]"
-                    : "text-rose-600"
+                    ? "text-[#15803d]"
+                    : "text-[#dc2626]"
                 }`}
               >
-                {data[hoveredIdx].diffFromPrev! >= 0 ? (
-                  <TrendingUp className="mr-0.5 h-3 w-3 inline" />
-                ) : (
-                  <TrendingDown className="mr-0.5 h-3 w-3 inline" />
-                )}
                 {data[hoveredIdx].diffFromPrev! >= 0 ? "+" : ""}
                 {formatNumber(data[hoveredIdx].diffFromPrev!, 2)} jt (
-                {formatPercent(data[hoveredIdx].growthFromPrev!, 1)})
+                {formatPercent(data[hoveredIdx].growthFromPrev || 0)})
               </span>
             </div>
           ) : (
-            <div className="mt-1 text-[10px] text-slate-400 italic">
-              Bulan awal periode
-            </div>
-          )}
-
-          {data[hoveredIdx].isPeak && (
-            <div className="mt-1.5 rounded-sm bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
-              🏆 Bulan dengan penumpang terbanyak sepanjang tahun!
+            <div className="mt-1 text-[10px] text-[#9ca3af]">
+              Bulan awal periode tahunan
             </div>
           )}
         </div>

@@ -8,23 +8,7 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui/card";
-import {
-  Compass,
-  TrendingUp,
-  TrendingDown,
-  Zap,
-  Layers,
-  Building2,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  SlidersHorizontal,
-  UserCheck,
-  FileCheck2,
-  ArrowUpRight,
-  ShieldAlert,
-  X,
-} from "lucide-react";
+import { X } from "lucide-react";
 import { formatNumber } from "@/lib/utils";
 
 export type DecisionScenario = "increase" | "shortfall";
@@ -60,45 +44,45 @@ export interface DecisionLogEntry {
 const INITIAL_DECISIONS: DecisionRecommendation[] = [
   {
     id: "DEC-01",
-    title: "Pengoperasian KA Tambahan (Fakultatif) & Rekayasa Headway KRL",
+    title: "KA Tambahan (Fakultatif) & Rekayasa Headway KRL",
     scenario: "increase",
     level: "operasional",
     linkedRuleId: "RULE-01",
     triggerCondition: "Lonjakan Bulanan > 47,00 Jt (Juli 48,90 Jt & Okt 47,10 Jt)",
     description:
-      "Menambah perjalanan KA jarak jauh fakultatif, memperpendek headway KRL jam sibuk menjadi 3–5 menit, serta menyiagakan petugas crowd control di stasiun transit padat (Manggarai, Sudirman, Gambir, Pasar Senen).",
+      "Operasikan KA jarak jauh fakultatif di rute padat, pendekkan headway KRL jam sibuk menjadi 3–5 menit, dan tambah petugas peron pada stasiun transit (Manggarai, Sudirman, Gambir, Pasar Senen).",
     expectedImpact:
-      "Menurunkan kepadatan peron hingga 25% dan menjaga okupansi gerbong tetap dalam batas aman.",
+      "Menurunkan kepadatan peron hingga 25% dan menjaga okupansi gerbong dalam batas aman.",
     owner: "Direktorat Operasi & Pusdalopka KAI",
-    timeframe: "Jangka Pendek (Harian – Mingguan)",
+    timeframe: "Harian – Mingguan",
     status: "approved",
     lastUpdated: "2026-10-31 09:20 WIB",
   },
   {
     id: "DEC-02",
-    title: "Percepatan Jadwal Perawatan Sarana (Preventive Maintenance) & Feeder",
+    title: "Percepatan Perawatan Sarana & Sinkronisasi Feeder",
     scenario: "increase",
     level: "taktis",
     linkedRuleId: "RULE-04",
     triggerCondition: "Pertumbuhan Tahunan YoY > +10% (Proyeksi +10,43% di 2026)",
     description:
-      "Memajukan jadwal perawatan berkala lokomotif/gerbong di Balai Yasa sebelum puncak liburan, mengoptimalkan alokasi subkelas tiket, serta menyelaraskan jadwal feeder antarmoda (MRT, LRT, TransJakarta).",
+      "Majukan jadwal preventive maintenance lokomotif dan gerbong di Balai Yasa sebelum puncak liburan, optimalkan alokasi subkelas tiket, serta selaraskan feeder MRT, LRT, dan TransJakarta.",
     expectedImpact:
-      "Kesiapan armada 99%+ saat peak season (zero breakdown) dan distribusi arus keluar stasiun lebih lancar.",
+      "Kesiapan armada 99%+ saat peak season (zero breakdown) dan arus keluar stasiun lebih lancar.",
     owner: "Direktorat Sarana & Divisi Niaga",
-    timeframe: "Jangka Menengah (Bulanan – Kuartalan)",
+    timeframe: "Bulanan – Kuartalan",
     status: "recommended",
     lastUpdated: "2026-10-30 17:00 WIB",
   },
   {
     id: "DEC-03",
-    title: "Investasi Pengadaan Rangkaian KRL Baru & Kapasitas Jalur Rel",
+    title: "Investasi Pengadaan Rangkaian KRL Baru & Jalur Rel",
     scenario: "increase",
     level: "strategis",
     linkedRuleId: "RULE-03",
-    triggerCondition: "Tren 12 Tahun +60,1% & Beban KRL Jabodetabek 65,03%",
+    triggerCondition: "Tren 12 Tahun +60,1% & Pangsa KRL Jabodetabek 65,03%",
     description:
-      "Mengalokasikan belanja modal (Capex) untuk peremajaan dan pengadaan rangkaian KRL berkapasitas besar, elektrifikasi jalur baru, pembaruan persinyalan, serta perluasan peron stasiun sentral.",
+      "Alokasikan belanja modal (Capex) untuk peremajaan rangkaian KRL berkapasitas besar, elektrifikasi jalur baru, pembaruan persinyalan, serta perluasan peron stasiun sentral.",
     expectedImpact:
       "Menambah daya tampung jangka panjang hingga >550 juta perjalanan/tahun secara berkelanjutan.",
     owner: "Direksi KAI & KAI Commuter (KCI)",
@@ -108,29 +92,29 @@ const INITIAL_DECISIONS: DecisionRecommendation[] = [
   },
   {
     id: "DEC-04",
-    title: "Audit Okupansi Lintas Cabang, Evaluasi OTP & Promo Tarif Off-Peak",
+    title: "Audit Okupansi Lintas Cabang, Evaluasi OTP & Promo Off-Peak",
     scenario: "shortfall",
     level: "operasional",
     linkedRuleId: "RULE-02",
-    triggerCondition: "Target Tidak Tercapai (< 90% Target) atau Penurunan MoM < -5%",
+    triggerCondition: "Target < 90% atau Penurunan MoM < -5%",
     description:
-      "Melakukan audit ketepatan waktu (On-Time Performance/OTP) pada lintas dengan okupansi menurun, merilis program promo tarif di jam/hari sepi (off-peak), dan kampanye bundling wisata antarkota.",
+      "Lakukan audit ketepatan waktu (OTP) pada lintas dengan okupansi menurun, luncurkan promo tarif di jam/hari sepi (off-peak), dan kampanye bundling wisata antarkota.",
     expectedImpact:
       "Mendorong pemulihan tingkat keterisian kursi +8% hingga +12% pada bulan berikutnya.",
     owner: "Divisi Niaga & Pemasaran Penumpang",
-    timeframe: "Jangka Pendek (Segera / 2–4 Minggu)",
+    timeframe: "Segera (2 – 4 Minggu)",
     status: "recommended",
     lastUpdated: "2026-10-15 15:00 WIB",
   },
   {
     id: "DEC-05",
-    title: "Efisiensi Formasi Rangkaian (Right-Sizing) & Peninjauan Jadwal Sepi",
+    title: "Efisiensi Formasi Rangkaian (Right-Sizing) Lintas Sepi",
     scenario: "shortfall",
     level: "taktis",
     linkedRuleId: "RULE-05",
     triggerCondition: "Realisasi Kumulatif < 85% Target atau Kontraksi YoY < 0%",
     description:
-      "Menyesuaikan jumlah gerbong per rangkaian (right-sizing) pada rute berokupansi rendah agar biaya operasional energi dan awak sarana tetap terkendali tanpa mengorbankan konektivitas layanan.",
+      "Sesuaikan jumlah gerbong per rangkaian (right-sizing) pada rute berokupansi rendah agar biaya operasional energi dan awak sarana tetap efisien tanpa mengurangi konektivitas.",
     expectedImpact:
       "Menekan pemborosan biaya operasional hingga 10–15% selama periode permintaan rendah.",
     owner: "Direktorat Operasi & Direktorat Keuangan",
@@ -145,9 +129,9 @@ const INITIAL_DECISION_LOGS: DecisionLogEntry[] = [
     id: "DLOG-02",
     timestamp: "2026-10-31 09:20 WIB",
     decisionId: "DEC-01",
-    decisionTitle: "Pengoperasian KA Tambahan (Fakultatif) & Rekayasa Headway KRL",
+    decisionTitle: "KA Tambahan (Fakultatif) & Rekayasa Headway KRL",
     status: "approved",
-    note: "Disetujui untuk dijalankan pada rute padat Jawa & koridor KRL Jabodetabek menyusul realisasi Oktober 47,10 Jt.",
+    note: "Disetujui untuk rute padat Jawa & koridor KRL Jabodetabek menyusul realisasi Oktober 47,10 Jt.",
     actor: "Emmir Fahrezi (Analis Utama)",
     owner: "Direktorat Operasi & Pusdalopka KAI",
   },
@@ -155,7 +139,7 @@ const INITIAL_DECISION_LOGS: DecisionLogEntry[] = [
     id: "DLOG-01",
     timestamp: "2026-10-28 13:15 WIB",
     decisionId: "DEC-03",
-    decisionTitle: "Investasi Pengadaan Rangkaian KRL Baru & Kapasitas Jalur Rel",
+    decisionTitle: "Investasi Pengadaan Rangkaian KRL Baru & Jalur Rel",
     status: "approved",
     note: "Masuk prioritas RKAP 2027 karena pangsa beban KRL Jabodetabek menembus 65,03% dari total nasional.",
     actor: "Manajemen Strategis KAI",
@@ -174,11 +158,11 @@ export function DecisionSupportSection() {
   >("all");
   const [levelFilter, setLevelFilter] = useState<"all" | DecisionLevel>("all");
 
-  // Interactive Target vs Realization Simulator (What-If DSS)
+  // Interactive Target vs Realization Simulator
   const [simulatedRealization, setSimulatedRealization] = useState<number>(48.9);
   const [monthlyTarget, setMonthlyTarget] = useState<number>(45.0);
 
-  // Modal for approving / recording a decision
+  // Modal state
   const [activeDecision, setActiveDecision] =
     useState<DecisionRecommendation | null>(null);
   const [targetStatus, setTargetStatus] = useState<DecisionStatus>("approved");
@@ -189,7 +173,11 @@ export function DecisionSupportSection() {
   const achievementPct = (simulatedRealization / monthlyTarget) * 100;
   const variance = simulatedRealization - monthlyTarget;
 
-  const simulatorState: "surge" | "on_track" | "warning_shortfall" | "critical_shortfall" =
+  const simulatorState:
+    | "surge"
+    | "on_track"
+    | "warning_shortfall"
+    | "critical_shortfall" =
     simulatedRealization >= 47.0 || achievementPct >= 105
       ? "surge"
       : achievementPct >= 95
@@ -265,521 +253,415 @@ export function DecisionSupportSection() {
     return matchScenario && matchLevel;
   });
 
-  const levelBadge = (level: DecisionLevel) => {
-    if (level === "operasional") {
-      return {
-        label: "Operasional (Jangka Pendek)",
-        icon: <Zap className="h-3 w-3" />,
-        className: "bg-[#e8f5ef] text-[#145d47] border-[#cbe8db]",
-      };
-    }
-    if (level === "taktis") {
-      return {
-        label: "Taktis (Jangka Menengah)",
-        icon: <Layers className="h-3 w-3" />,
-        className: "bg-amber-50 text-amber-800 border-amber-200",
-      };
-    }
-    return {
-      label: "Strategis (Jangka Panjang)",
-      icon: <Building2 className="h-3 w-3" />,
-      className: "bg-[#0e261f] text-[#5fe0b0] border-[#2b5949]",
-    };
+  const levelLabel = (level: DecisionLevel) => {
+    if (level === "operasional") return "OPERASIONAL";
+    if (level === "taktis") return "TAKTIS";
+    return "STRATEGIS";
   };
 
-  const statusBadge = (status: DecisionStatus) => {
+  const statusMeta = (status: DecisionStatus) => {
     switch (status) {
       case "approved":
-        return {
-          label: "Disetujui & Berjalan",
-          className: "bg-[#e8f5ef] text-[#145d47] border-[#cbe8db]",
-        };
+        return { label: "Disetujui", dot: "bg-[#15803d]", text: "text-[#15803d]" };
       case "completed":
-        return {
-          label: "Selesai Dieksekusi",
-          className: "bg-[#0e261f] text-[#5fe0b0] border-[#2b5949]",
-        };
+        return { label: "Selesai", dot: "bg-[#2d2a70]", text: "text-[#2d2a70]" };
       case "deferred":
-        return {
-          label: "Ditunda (Exception)",
-          className: "bg-amber-100 text-amber-900 border-amber-300",
-        };
+        return { label: "Ditunda (Exception)", dot: "bg-[#d97706]", text: "text-[#b45309]" };
       default:
-        return {
-          label: "Rekomendasi Aktif",
-          className: "bg-slate-100 text-slate-700 border-slate-200",
-        };
+        return { label: "Rekomendasi", dot: "bg-[#6b7280]", text: "text-[#4b5563]" };
     }
   };
 
   return (
     <section id="decision-support-section" className="space-y-5">
-      {/* Section Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0e261f] text-[#5fe0b0]">
-              <Compass className="h-3.5 w-3.5" />
-            </div>
-            <h2 className="text-base font-bold tracking-tight text-slate-900">
-              Pusat Dukungan Keputusan (Decision Support)
-            </h2>
-          </div>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Rekomendasi keputusan <strong>Operasional, Taktis, dan Strategis</strong> saat terjadi lonjakan penumpang maupun saat target tidak tercapai.
-          </p>
-        </div>
-
-        {/* Scenario Filter Pills */}
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-2xs self-start sm:self-auto text-xs">
-          {(
-            [
-              { id: "all", label: "Semua Skenario" },
-              { id: "increase", label: "Saat Kenaikan ↑" },
-              { id: "shortfall", label: "Target Tidak Tercapai ↓" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setScenarioFilter(tab.id)}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
-                scenarioFilter === tab.id
-                  ? "bg-[#133c30] text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Interactive What-If Target vs Realization Simulator */}
-      <Card className="border border-slate-200/90 bg-white">
-        <CardHeader className="mb-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#e8f5ef] text-[#145d47]">
-                <SlidersHorizontal className="h-4 w-4" />
-              </div>
-              <div>
-                <CardTitle className="text-sm font-bold text-slate-900">
-                  Simulasi Evaluasi Target vs Realisasi Bulanan
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  Uji skenario kenaikan atau target tidak tercapai untuk melihat rekomendasi keputusan & alert otomatis.
-                </CardDescription>
-              </div>
+      <Card>
+        {/* Header + Scenario Switcher */}
+        <CardHeader className="mb-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle className="text-[15px] font-bold text-[#111827]">
+                Dukungan Keputusan (Decision Support)
+              </CardTitle>
+              <CardDescription className="text-xs text-[#6b7280] mt-0.5">
+                Rekomendasi keputusan Operasional, Taktis, dan Strategis saat terjadi lonjakan volume maupun target tidak tercapai.
+              </CardDescription>
             </div>
 
-            {/* Quick Presets */}
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <button
-                type="button"
-                onClick={() => {
-                  setMonthlyTarget(45.0);
-                  setSimulatedRealization(48.9);
-                  setScenarioFilter("increase");
-                }}
-                className="rounded-lg border border-[#cbe8db] bg-[#e8f5ef] px-2.5 py-1 font-bold text-[#145d47] hover:bg-[#d5ede2] transition-colors"
-              >
-                Skenario Juli 2026 (48,9 Jt ↑)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMonthlyTarget(45.0);
-                  setSimulatedRealization(39.4);
-                  setScenarioFilter("shortfall");
-                }}
-                className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 font-bold text-amber-800 hover:bg-amber-100 transition-colors"
-              >
-                Skenario Februari (39,4 Jt ↓)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMonthlyTarget(45.0);
-                  setSimulatedRealization(36.5);
-                  setScenarioFilter("shortfall");
-                }}
-                className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-700 hover:bg-rose-100 transition-colors"
-              >
-                Defisit Kritis (&lt;85% Target)
-              </button>
+            <div className="inline-flex rounded-lg border border-[#e2e6f0] bg-[#f4f5f9] p-0.5 self-start sm:self-auto text-xs">
+              {(
+                [
+                  { id: "all", label: "Semua" },
+                  { id: "increase", label: "Saat Kenaikan" },
+                  { id: "shortfall", label: "Target Tak Tercapai" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setScenarioFilter(tab.id)}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    scenarioFilter === tab.id
+                      ? "bg-[#2d2a70] text-white"
+                      : "text-[#4b5563] hover:text-[#111827]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
           </div>
         </CardHeader>
 
-        <CardContent>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-center">
-            {/* Sliders */}
-            <div className="space-y-3 lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-600">
-                    Realisasi Penumpang Bulanan:
-                  </span>
-                  <span className="font-mono font-extrabold text-[#145d47]">
-                    {formatNumber(simulatedRealization, 2)} Juta
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={30}
-                  max={55}
-                  step={0.1}
-                  value={simulatedRealization}
-                  onChange={(e) =>
-                    setSimulatedRealization(parseFloat(e.target.value))
-                  }
-                  className="w-full accent-[#145d47] cursor-pointer"
-                />
+        <CardContent className="space-y-5">
+          {/* Interactive Target vs Realization Evaluation Strip */}
+          <div className="rounded-lg border border-[#e2e6f0] bg-[#f8f9fc] p-4 space-y-3.5">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">
+                  Evaluasi Target Bulanan:
+                </span>
+                <span className="font-mono font-bold text-[#111827] tabular-nums">
+                  Realisasi {formatNumber(simulatedRealization, 2)} Jt vs Target{" "}
+                  {formatNumber(monthlyTarget, 2)} Jt
+                </span>
+                <span className="font-mono text-[11px] font-semibold text-[#2d2a70] tabular-nums">
+                  (Capaian {formatNumber(achievementPct, 1)}% ·{" "}
+                  {variance >= 0 ? "+" : ""}
+                  {formatNumber(variance, 2)} Jt)
+                </span>
               </div>
 
-              <div>
-                <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-600">
-                    Target Bulanan Manajemen:
-                  </span>
-                  <span className="font-mono font-bold text-slate-800">
-                    {formatNumber(monthlyTarget, 2)} Juta
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={35}
-                  max={50}
-                  step={0.5}
-                  value={monthlyTarget}
-                  onChange={(e) =>
-                    setMonthlyTarget(parseFloat(e.target.value))
-                  }
-                  className="w-full accent-[#0e261f] cursor-pointer"
-                />
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMonthlyTarget(45.0);
+                    setSimulatedRealization(48.9);
+                    setScenarioFilter("increase");
+                  }}
+                  className="rounded-md border border-[#d8dce8] bg-white px-2.5 py-1 font-semibold text-[#2d2a70] hover:border-[#2d2a70] transition-colors"
+                >
+                  Juli (48,9 Jt)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMonthlyTarget(45.0);
+                    setSimulatedRealization(39.4);
+                    setScenarioFilter("shortfall");
+                  }}
+                  className="rounded-md border border-[#d8dce8] bg-white px-2.5 py-1 font-semibold text-[#b45309] hover:border-[#d97706] transition-colors"
+                >
+                  Februari (39,4 Jt)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMonthlyTarget(45.0);
+                    setSimulatedRealization(36.5);
+                    setScenarioFilter("shortfall");
+                  }}
+                  className="rounded-md border border-[#d8dce8] bg-white px-2.5 py-1 font-semibold text-[#dc2626] hover:border-[#dc2626] transition-colors"
+                >
+                  Defisit &lt;85%
+                </button>
               </div>
             </div>
 
-            {/* Dynamic Decision Output Banner */}
-            <div className="lg:col-span-7">
-              <div
-                className={`rounded-2xl border p-4 text-xs transition-all ${
-                  simulatorState === "surge"
-                    ? "border-[#cbe8db] bg-[#e6f4ee] text-[#173e30]"
-                    : simulatorState === "on_track"
-                    ? "border-slate-200 bg-slate-50 text-slate-800"
-                    : simulatorState === "warning_shortfall"
-                    ? "border-amber-200 bg-amber-50/70 text-amber-950"
-                    : "border-rose-200 bg-rose-50/80 text-rose-950"
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-extrabold text-sm">
-                    {simulatorState === "surge" && (
-                      <>
-                        <TrendingUp className="h-4 w-4 text-[#145d47]" />
-                        <span>Lonjakan Kapasitas — Aktifkan Keputusan Ekspansi</span>
-                      </>
-                    )}
-                    {simulatorState === "on_track" && (
-                      <>
-                        <CheckCircle2 className="h-4 w-4 text-[#145d47]" />
-                        <span>Sesuai Target (On-Track) — Operasi Normal</span>
-                      </>
-                    )}
-                    {simulatorState === "warning_shortfall" && (
-                      <>
-                        <AlertTriangle className="h-4 w-4 text-amber-600" />
-                        <span>Warning: Target Belum Tercapai (RULE-02 / RULE-05)</span>
-                      </>
-                    )}
-                    {simulatorState === "critical_shortfall" && (
-                      <>
-                        <ShieldAlert className="h-4 w-4 text-rose-600" />
-                        <span>Critical Shortfall Alert (&lt;85% Target)</span>
-                      </>
-                    )}
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-center pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:col-span-5">
+                <div>
+                  <div className="flex items-center justify-between text-[11px] mb-1">
+                    <span className="text-[#4b5563] font-medium">Realisasi</span>
+                    <span className="font-mono font-bold text-[#2d2a70] tabular-nums">
+                      {formatNumber(simulatedRealization, 2)} Jt
+                    </span>
                   </div>
-
-                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-extrabold shadow-2xs border border-black/5">
-                    Capaian: {formatNumber(achievementPct, 1)}% ({variance >= 0 ? "+" : ""}
-                    {formatNumber(variance, 2)} Jt)
-                  </span>
+                  <input
+                    type="range"
+                    min={30}
+                    max={55}
+                    step={0.1}
+                    value={simulatedRealization}
+                    onChange={(e) =>
+                      setSimulatedRealization(parseFloat(e.target.value))
+                    }
+                    className="w-full accent-[#2d2a70] cursor-pointer"
+                  />
                 </div>
 
-                <p className="mt-2 leading-relaxed">
+                <div>
+                  <div className="flex items-center justify-between text-[11px] mb-1">
+                    <span className="text-[#4b5563] font-medium">Target</span>
+                    <span className="font-mono font-bold text-[#111827] tabular-nums">
+                      {formatNumber(monthlyTarget, 2)} Jt
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={35}
+                    max={50}
+                    step={0.5}
+                    value={monthlyTarget}
+                    onChange={(e) =>
+                      setMonthlyTarget(parseFloat(e.target.value))
+                    }
+                    className="w-full accent-[#f16623] cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-[#e2e6f0] pt-3 lg:pt-0 lg:pl-4 text-xs">
+                <div className="flex items-center gap-2 font-bold">
+                  <span
+                    className={`inline-block h-2 w-2 rounded-full ${
+                      simulatorState === "surge"
+                        ? "bg-[#f16623]"
+                        : simulatorState === "on_track"
+                        ? "bg-[#15803d]"
+                        : simulatorState === "warning_shortfall"
+                        ? "bg-[#d97706]"
+                        : "bg-[#dc2626]"
+                    }`}
+                  />
+                  <span
+                    className={
+                      simulatorState === "surge"
+                        ? "text-[#d9531e]"
+                        : simulatorState === "on_track"
+                        ? "text-[#15803d]"
+                        : simulatorState === "warning_shortfall"
+                        ? "text-[#b45309]"
+                        : "text-[#dc2626]"
+                    }
+                  >
+                    {simulatorState === "surge" &&
+                      "Lonjakan Kapasitas — Aktifkan DEC-01 & DEC-02"}
+                    {simulatorState === "on_track" &&
+                      "Capaian Optimal (On-Track) — Operasi Reguler"}
+                    {simulatorState === "warning_shortfall" &&
+                      "Warning: Target Belum Tercapai (RULE-02 / RULE-05)"}
+                    {simulatorState === "critical_shortfall" &&
+                      "Critical Shortfall (<85% Target) — Aktifkan DEC-04 & DEC-05"}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] text-[#4b5563] leading-relaxed">
                   {simulatorState === "surge" &&
-                    "Keputusan yang didukung: Operasikan KA Tambahan (Fakultatif), pendekkan headway KRL 3–5 menit, tambah personel peron, dan majukan perawatan sarana Balai Yasa (DEC-01 & DEC-02)."}
+                    "Operasikan KA Tambahan (Fakultatif), pendekkan headway KRL 3–5 menit, tambah petugas peron, dan majukan perawatan sarana di Balai Yasa."}
                   {simulatorState === "on_track" &&
-                    "Realisasi berada pada rentang optimal (95%–105% dari target). Pertahankan jadwal perjalanan reguler, pemantauan OTP, dan perawatan sarana terjadwal."}
+                    "Realisasi berada pada rentang 95%–105% dari target. Pertahankan jadwal perjalanan reguler, ketepatan waktu (OTP), dan pemeliharaan terjadwal."}
                   {simulatorState === "warning_shortfall" &&
-                    "Keputusan yang didukung: Audit okupansi rute cabang, cek ketepatan waktu (OTP), dan rilis promo tarif off-peak (DEC-04). Jika faktor kalender 28 hari (Februari), catat Exception resmi di Audit Log."}
+                    "Audit okupansi lintas cabang, cek OTP, dan rilis promo tarif off-peak (DEC-04). Jika faktor kalender 28 hari (Februari), catat Exception di Audit Log."}
                   {simulatorState === "critical_shortfall" &&
-                    "Keputusan yang didukung: Eskalasi ke Direksi & Divisi Niaga, lakukan efisiensi formasi rangkaian (right-sizing) pada lintas sepi (DEC-05), serta evaluasi menyeluruh gangguan layanan."}
+                    "Eskalasi ke Direksi & Divisi Niaga, lakukan efisiensi formasi rangkaian (right-sizing) pada lintas sepi (DEC-05), dan evaluasi menyeluruh layanan."}
                 </p>
               </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
 
-      {/* Level Filter Sub-bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-semibold text-slate-500 mr-1">
-            Level Keputusan:
-          </span>
-          {(
-            [
-              { id: "all", label: "Semua Level" },
-              { id: "operasional", label: "Operasional" },
-              { id: "taktis", label: "Taktis" },
-              { id: "strategis", label: "Strategis" },
-            ] as const
-          ).map((lvl) => (
-            <button
-              key={lvl.id}
-              type="button"
-              onClick={() => setLevelFilter(lvl.id)}
-              className={`rounded-full border px-3 py-1 text-[11px] font-bold transition-all ${
-                levelFilter === lvl.id
-                  ? "border-[#145d47] bg-[#145d47] text-white"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
-              }`}
-            >
-              {lvl.label}
-            </button>
-          ))}
-        </div>
+          {/* Minimalist Level Filter */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-medium text-[#6b7280] mr-1">
+                Level Manajemen:
+              </span>
+              {(
+                [
+                  { id: "all", label: "Semua" },
+                  { id: "operasional", label: "Operasional" },
+                  { id: "taktis", label: "Taktis" },
+                  { id: "strategis", label: "Strategis" },
+                ] as const
+              ).map((lvl) => (
+                <button
+                  key={lvl.id}
+                  type="button"
+                  onClick={() => setLevelFilter(lvl.id)}
+                  className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    levelFilter === lvl.id
+                      ? "border-[#2d2a70] bg-[#2d2a70] text-white"
+                      : "border-[#e2e6f0] bg-white text-[#4b5563] hover:border-[#cfd5e5]"
+                  }`}
+                >
+                  {lvl.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-[11px] text-[#6b7280]">
+              {filteredDecisions.length} keputusan ditampilkan
+            </span>
+          </div>
 
-        <span className="text-[11px] text-slate-500">
-          Menampilkan <strong>{filteredDecisions.length}</strong> rekomendasi keputusan
-        </span>
-      </div>
+          {/* Clean Executive Decision Cards — ZERO lightning bolts, ZERO stacked pill soup */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredDecisions.map((item) => {
+              const st = statusMeta(item.status);
+              const isIncrease = item.scenario === "increase";
 
-      {/* Decision Matrix Grid */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {filteredDecisions.map((item) => {
-          const lvl = levelBadge(item.level);
-          const st = statusBadge(item.status);
-          const isIncrease = item.scenario === "increase";
+              return (
+                <div
+                  key={item.id}
+                  className={`relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#e2e6f0] bg-white p-4 pl-5 transition-colors hover:border-[#cfd5e5]`}
+                >
+                  {/* 3px Left Semantic Bar: KAI Navy for Increase, KAI Orange for Shortfall */}
+                  <div
+                    className={`absolute inset-y-0 left-0 w-[3px] ${
+                      isIncrease ? "bg-[#2d2a70]" : "bg-[#f16623]"
+                    }`}
+                    aria-hidden="true"
+                  />
 
-          return (
-            <Card
-              key={item.id}
-              className="flex flex-col justify-between border border-slate-200/90 bg-white p-5 transition-all hover:border-[#145d47]/40 hover:shadow-sm"
-            >
-              <div className="space-y-3">
-                {/* Top badges */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-lg bg-[#0e261f] px-2 py-0.5 font-mono text-[10px] font-bold text-[#5fe0b0]">
-                      {item.id}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${lvl.className}`}
-                    >
-                      {lvl.icon}
-                      {lvl.label}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                  <div className="space-y-2.5">
+                    {/* Clean single-line typographic metadata + single status dot */}
+                    <div className="flex items-center justify-between gap-2 text-[10px]">
+                      <span
+                        className={`font-mono font-semibold tracking-wide ${
+                          isIncrease ? "text-[#6b7280]" : "text-[#d9531e]"
+                        }`}
+                      >
+                        {item.id} · {levelLabel(item.level)} · {item.linkedRuleId}
+                      </span>
+
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-semibold shrink-0 ${st.text}`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${st.dot}`} />
+                        {st.label}
+                      </span>
+                    </div>
+
+                    <h3 className="text-[13px] font-bold text-[#111827] leading-snug">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-[11px] leading-relaxed text-[#4b5563]">
+                      {item.description}
+                    </p>
+
+                    <div className="border-t border-[#f1f3f8] pt-2.5 space-y-1 text-[11px]">
+                      <div className="text-[#6b7280]">
+                        <span className="font-semibold text-[#374151]">Dampak:</span>{" "}
+                        {item.expectedImpact}
+                      </div>
+                      <div className="font-semibold text-[#2d2a70]">
+                        PIC: {item.owner}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Clean Action Buttons */}
+                  <div className="mt-4 flex items-center gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => openDecisionModal(item, "approved")}
+                      className={`flex-1 rounded-md px-3 py-1.5 text-[11px] font-semibold text-white transition-colors ${
                         isIncrease
-                          ? "border-[#cbe8db] bg-[#e8f5ef] text-[#145d47]"
-                          : "border-rose-200 bg-rose-50 text-rose-700"
+                          ? "bg-[#2d2a70] hover:bg-[#1f1d54]"
+                          : "bg-[#f16623] hover:bg-[#d9531e]"
                       }`}
                     >
-                      {isIncrease ? (
-                        <TrendingUp className="h-3 w-3" />
-                      ) : (
-                        <TrendingDown className="h-3 w-3" />
-                      )}
-                      {isIncrease ? "Saat Kenaikan" : "Target Tidak Tercapai"}
-                    </span>
-                  </div>
-
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.className}`}
-                  >
-                    {st.label}
-                  </span>
-                </div>
-
-                {/* Title & Trigger */}
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 leading-snug">
-                    {item.title}
-                  </h3>
-                  <div className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-slate-500">
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-700">
-                      {item.linkedRuleId}
-                    </span>
-                    <span>Pemicu: {item.triggerCondition}</span>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="text-xs leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-
-                {/* Impact & Owner Grid */}
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[#f8faf9] border border-slate-100 p-3 text-[11px]">
-                  <div>
-                    <div className="flex items-center gap-1 font-bold text-slate-700">
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#145d47]" />
-                      <span>Dampak Diharapkan</span>
-                    </div>
-                    <p className="mt-0.5 text-slate-600 leading-relaxed">
-                      {item.expectedImpact}
-                    </p>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1 font-bold text-slate-700">
-                      <UserCheck className="h-3.5 w-3.5 text-[#145d47]" />
-                      <span>Pengambil Keputusan (PIC)</span>
-                    </div>
-                    <p className="mt-0.5 font-semibold text-[#145d47]">
-                      {item.owner}
-                    </p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">
-                      Horizon: {item.timeframe}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Footer */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <div className="flex items-center gap-1 text-[10px] text-slate-400">
-                  <Clock className="h-3 w-3" />
-                  <span>Update: {item.lastUpdated}</span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => openDecisionModal(item, "approved")}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#145d47] px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#0e261f]"
-                  >
-                    <CheckCircle2 className="h-3 w-3" />
-                    <span>Setujui Keputusan</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openDecisionModal(item, "deferred")}
-                    className="inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-900 transition-colors hover:bg-amber-100"
-                  >
-                    <AlertTriangle className="h-3 w-3 text-amber-700" />
-                    <span>Tunda / Exception</span>
-                  </button>
-                </div>
-              </div>
-            </Card>
-          );
-        })}
-      </div>
-
-      {/* Log Persetujuan Keputusan Manajemen */}
-      <Card>
-        <CardHeader className="mb-3">
-          <div className="flex items-center gap-2">
-            <FileCheck2 className="h-4 w-4 text-[#145d47]" />
-            <CardTitle>Riwayat Pengambilan Keputusan (Decision Log)</CardTitle>
-          </div>
-          <CardDescription>
-            Setiap persetujuan maupun penundaan keputusan dari dashboard terekam sebagai bukti akuntabilitas manajemen.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-xs">
-              <thead className="border-b border-slate-200 bg-[#f8faf9] text-[11px] font-bold uppercase tracking-wider text-slate-700">
-                <tr>
-                  <th className="px-4 py-2.5">Waktu & ID</th>
-                  <th className="px-4 py-2.5">Keputusan</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5">Dasar & Catatan Keputusan</th>
-                  <th className="px-4 py-2.5">Pengambil Keputusan</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {decisionLogs.map((log) => {
-                  const st = statusBadge(log.status);
-                  return (
-                    <tr
-                      key={log.id}
-                      className="transition-colors hover:bg-[#f0f4f2]/50"
+                      {isIncrease ? "Setujui Keputusan" : "Aktifkan Mitigasi"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openDecisionModal(item, "deferred")}
+                      className="rounded-md border border-[#d8dce8] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#4b5563] hover:bg-[#f8f9fc] transition-colors"
                     >
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <div className="font-mono font-bold text-slate-900">
-                          {log.id}
-                        </div>
-                        <div className="text-[10px] text-slate-400">
-                          {log.timestamp}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-700">
-                          {log.decisionId}
-                        </span>
-                        <div className="mt-0.5 font-semibold text-slate-800">
-                          {log.decisionTitle}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <span
-                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.className}`}
-                        >
-                          {st.label}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-slate-600 max-w-md leading-relaxed">
-                        {log.note}
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-slate-800">
-                          {log.actor}
-                        </div>
-                        <div className="text-[10px] text-[#145d47]">
-                          {log.owner}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                      {isIncrease ? "Tunda" : "Exception"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Decision Audit Log */}
+          <div className="border-t border-[#e2e6f0] pt-5">
+            <div className="mb-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.06em] text-[#4b5563]">
+                Riwayat Pengambilan Keputusan (Decision Log)
+              </h3>
+            </div>
+            <div className="overflow-x-auto rounded-lg border border-[#eceef4]">
+              <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+                <thead className="border-b border-[#eceef4] bg-[#f8f9fc] text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  <tr>
+                    <th className="px-4 py-2.5">Waktu &amp; ID</th>
+                    <th className="px-4 py-2.5">Keputusan</th>
+                    <th className="px-4 py-2.5">Status</th>
+                    <th className="px-4 py-2.5">Dasar &amp; Catatan</th>
+                    <th className="px-4 py-2.5">Pengambil Keputusan</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#eceef4] bg-white">
+                  {decisionLogs.map((log) => {
+                    const st = statusMeta(log.status);
+                    return (
+                      <tr key={log.id} className="hover:bg-[#f8f9fc]">
+                        <td className="px-4 py-3 whitespace-nowrap">
+                          <div className="font-mono font-semibold text-[#111827]">
+                            {log.id}
+                          </div>
+                          <div className="text-[10px] text-[#9ca3af]">
+                            {log.timestamp}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className="font-mono text-[10px] font-semibold text-[#6b7280]">
+                            {log.decisionId}
+                          </span>
+                          <div className="font-semibold text-[#111827]">
+                            {log.decisionTitle}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center gap-1.5 font-semibold ${st.text}`}
+                          >
+                            <span className={`h-1.5 w-1.5 rounded-full ${st.dot}`} />
+                            {st.label}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-[#4b5563] max-w-md leading-relaxed">
+                          {log.note}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="font-semibold text-[#111827]">
+                            {log.actor}
+                          </div>
+                          <div className="text-[10px] text-[#2d2a70]">
+                            {log.owner}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Modal Pencatatan Keputusan */}
       {activeDecision && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-xl border border-[#e2e6f0] bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-[#eceef4] pb-3">
               <div>
-                <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
-                    targetStatus === "approved"
-                      ? "bg-[#e8f5ef] text-[#145d47]"
-                      : "bg-amber-100 text-amber-800"
-                  }`}
-                >
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
                   {targetStatus === "approved"
                     ? "Konfirmasi Persetujuan Keputusan"
-                    : "Catat Penundaan / Exception Keputusan"}
-                </span>
-                <h3 className="mt-1 text-base font-bold text-slate-900">
+                    : "Pencatatan Penundaan / Exception"}
+                </div>
+                <h3 className="mt-1 text-base font-bold text-[#111827]">
                   {activeDecision.id}: {activeDecision.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveDecision(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1 text-[#9ca3af] hover:bg-[#f4f5f9] hover:text-[#111827]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -787,12 +669,12 @@ export function DecisionSupportSection() {
 
             <form onSubmit={handleSaveDecision} className="mt-4 space-y-3.5 text-xs">
               {formError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 font-semibold text-rose-700">
+                <div className="rounded-lg border border-red-200 bg-red-50 p-3 font-semibold text-red-700">
                   {formError}
                 </div>
               )}
 
-              <div className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-600 border border-slate-200/70">
+              <div className="rounded-lg bg-[#f8f9fc] p-3 text-[11px] text-[#4b5563] border border-[#eceef4]">
                 <div>
                   <strong>Pemicu:</strong> {activeDecision.triggerCondition}
                 </div>
@@ -802,19 +684,19 @@ export function DecisionSupportSection() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#374151] mb-1">
                   Nama Pengambil Keputusan / Pelapor *
                 </label>
                 <input
                   type="text"
                   value={actorName}
                   onChange={(e) => setActorName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-slate-800 outline-none focus:border-[#145d47]"
+                  className="w-full rounded-lg border border-[#d8dce8] px-3 py-2 text-[#111827] outline-none focus:border-[#2d2a70]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#374151] mb-1">
                   {targetStatus === "approved"
                     ? "Instruksi / Dasar Persetujuan Keputusan (Wajib Dicatat) *"
                     : "Alasan Penundaan / Exception (Wajib Dicatat) *"}
@@ -828,23 +710,23 @@ export function DecisionSupportSection() {
                       ? "Contoh: Disetujui penambahan 6 KA fakultatif mulai minggu depan sesuai data puncak..."
                       : "Contoh: Ditunda karena penurunan hanya faktor kalender 28 hari di Februari..."
                   }
-                  className="w-full rounded-xl border border-slate-200 p-3 text-slate-800 outline-none focus:border-[#145d47]"
+                  className="w-full rounded-lg border border-[#d8dce8] p-3 text-[#111827] outline-none focus:border-[#2d2a70]"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#eceef4]">
                 <button
                   type="button"
                   onClick={() => setActiveDecision(null)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 font-semibold text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-[#d8dce8] px-4 py-2 font-semibold text-[#4b5563] hover:bg-[#f8f9fc]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#0e261f] px-4 py-2 font-bold text-white hover:bg-[#145d47]"
+                  className="rounded-lg bg-[#2d2a70] px-4 py-2 font-semibold text-white hover:bg-[#1f1d54]"
                 >
-                  Simpan & Catat Keputusan
+                  Simpan &amp; Catat Keputusan
                 </button>
               </div>
             </form>

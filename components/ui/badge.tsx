@@ -13,19 +13,19 @@ export function Badge({
 }: BadgeProps) {
   const variantStyles = {
     default:
-      "bg-[#e8f5ef] text-[#145d47] border-[#cbe8db]",
+      "bg-[#eef0f8] text-[#2d2a70] border-[#d8dcef]",
     blue:
-      "bg-[#0e261f] text-[#5fe0b0] border-[#2b5949] shadow-2xs",
+      "bg-[#2d2a70] text-white border-[#23205a]",
     success:
-      "bg-emerald-50/85 text-emerald-800 border-emerald-200/80",
+      "bg-emerald-50 text-emerald-800 border-emerald-200",
     warning:
-      "bg-amber-50/85 text-amber-800 border-amber-200/80",
+      "bg-amber-50 text-amber-800 border-amber-200",
     danger:
-      "bg-rose-50/85 text-rose-800 border-rose-200/80",
+      "bg-red-50 text-red-700 border-red-200",
     secondary:
-      "bg-slate-100 text-slate-700 border-slate-200 shadow-2xs",
+      "bg-slate-100 text-slate-700 border-slate-200",
     outline:
-      "border-slate-200 text-slate-700 bg-white",
+      "border-[#e2e6f0] text-slate-700 bg-white",
   };
 
   return (

@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f0f4f2;
-  --foreground: #142820;
+  --background: #f6f7fa;
+  --foreground: #111827;
+  --kai-navy: #2d2a70;
+  --kai-navy-dark: #1a1d4e;
+  --kai-orange: #f16623;
 }
 
 @theme inline {
@@ -16,6 +19,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   min-height: 100vh;
+  font-feature-settings: "tnum" on, "lnum" on;
 }
 
 /* Custom scrollbars */
@@ -27,9 +31,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c3d9cf;
+  background: #cbd2e1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9abfab;
+  background: #9aa4bf;
 }

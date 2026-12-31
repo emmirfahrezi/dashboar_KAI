@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import { formatNumber } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { formatNumber, cn } from "@/lib/utils";
 
 interface BarListItem {
   label: string;
   value: number;
   secondaryLabel?: string;
   color?: string;
+  highlight?: boolean;
 }
 
 interface SvgBarListProps {
@@ -38,12 +38,15 @@ export function SvgBarList({
 
   const values = items.map((i) => i.value);
   const maxAbs = Math.max(...values.map((v) => Math.abs(v))) || 1;
+  const maxVal = Math.max(...values);
   const maxValue = maxCustom || maxAbs * 1.05;
 
   return (
     <div className="space-y-2.5 py-1">
       {items.map((item, idx) => {
         const isNegative = item.value < 0;
+        const isHighlighted =
+          item.highlight || (highlightHighest && item.value === maxVal && !isNegative);
         const widthPercent = Math.min(
           100,
           Math.max(4, (Math.abs(item.value) / maxValue) * 100)
@@ -52,31 +55,44 @@ export function SvgBarList({
         return (
           <div
             key={idx}
-            className="group grid grid-cols-[minmax(85px,1fr)_3fr_65px] items-center gap-3 text-xs"
+            className="group grid grid-cols-[minmax(88px,1fr)_2.6fr_68px] items-center gap-3 text-xs"
           >
-            {/* Year Label */}
-            <div className="truncate font-medium text-slate-600 transition-colors group-hover:text-[#145d47]">
+            {/* Row Label */}
+            <div
+              className={cn(
+                "truncate transition-colors",
+                isHighlighted
+                  ? "font-bold text-[#2d2a70]"
+                  : "font-medium text-[#4b5563] group-hover:text-[#111827]"
+              )}
+            >
               {item.label}
             </div>
 
             {/* Bar Track & Fill */}
-            <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#f1f3f8]">
               <div
                 className={cn(
-                  "h-full rounded-full transition-all duration-500 ease-out",
+                  "h-full rounded-full transition-all duration-300 ease-out",
                   isNegative
-                    ? "bg-[#e05252]"
-                    : "bg-[#145d47] group-hover:bg-[#10755a]"
+                    ? "bg-[#dc2626]"
+                    : isHighlighted
+                    ? "bg-[#f16623]"
+                    : "bg-[#2d2a70] group-hover:bg-[#3f3b96]"
                 )}
                 style={{ width: `${widthPercent}%` }}
               />
             </div>
 
-            {/* Percentage Value */}
+            {/* Tabular Value */}
             <div
               className={cn(
-                "text-right font-mono text-xs font-bold tracking-tight",
-                isNegative ? "text-slate-800" : "text-slate-800"
+                "text-right font-mono text-xs font-semibold tabular-nums",
+                isNegative
+                  ? "text-[#dc2626] font-bold"
+                  : isHighlighted
+                  ? "text-[#2d2a70] font-bold"
+                  : "text-[#111827]"
               )}
             >
               {isNegative ? "" : item.value > 0 && allowNegative ? "+" : ""}

@@ -1,7 +1,13 @@
 "use client";
 
 import React from "react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
 import { SvgBarList } from "@/components/charts/svg-bar-list";
 import { MODES_DATA_2024, MODES_SHARE_DATA } from "@/data/kai-passenger-data";
 
@@ -21,13 +27,15 @@ export function ModesCharts() {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>Penumpang Berdasarkan Moda Transportasi</CardTitle>
-            <span className="text-[11px] font-bold text-[#145d47]">
-              Satuan: Juta Orang
+            <CardTitle className="text-sm font-bold text-[#111827]">
+              Volume Penumpang Berdasarkan Moda
+            </CardTitle>
+            <span className="text-[11px] font-semibold text-[#6b7280]">
+              Juta Orang (2024)
             </span>
           </div>
-          <CardDescription>
-            Volume penumpang per moda transportasi rel di Indonesia pada tahun 2024.
+          <CardDescription className="text-xs text-[#6b7280]">
+            Distribusi volume perjalanan per kategori moda rel di Indonesia.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -44,13 +52,15 @@ export function ModesCharts() {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>Kontribusi Pangsa Pasar Moda (%)</CardTitle>
-            <span className="text-[11px] font-bold text-[#145d47]">
+            <CardTitle className="text-sm font-bold text-[#111827]">
+              Kontribusi Pangsa Pasar Moda (%)
+            </CardTitle>
+            <span className="text-[11px] font-semibold text-[#6b7280]">
               Pangsa Rel
             </span>
           </div>
-          <CardDescription>
-            Persentase kontribusi masing-masing kategori moda terhadap total volume rel 2024.
+          <CardDescription className="text-xs text-[#6b7280]">
+            Persentase kontribusi masing-masing moda terhadap total nasional 2024.
           </CardDescription>
         </CardHeader>
         <CardContent>

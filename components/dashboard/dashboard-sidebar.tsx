@@ -2,21 +2,26 @@
 
 import React from "react";
 import { CompareYear } from "@/types/dashboard";
+import { KaiLogo } from "@/components/ui/kai-logo";
 import {
-  Home,
+  LayoutDashboard,
   BarChart2,
-  Search,
-  Settings,
-  Calendar,
-  Info,
+  Layers,
+  Compass,
+  Bell,
+  Database,
   ChevronDown,
   X,
-  BellRing,
-  Compass,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type SidebarTab = "dashboard" | "reports" | "explore" | "decisions" | "alerts" | "settings";
+export type SidebarTab =
+  | "dashboard"
+  | "reports"
+  | "explore"
+  | "decisions"
+  | "alerts"
+  | "settings";
 
 interface DashboardSidebarProps {
   activeTab: SidebarTab;
@@ -42,18 +47,18 @@ export function DashboardSidebar({
   }> = [
     {
       id: "dashboard",
-      label: "Dashboard",
-      icon: <Home className="h-4 w-4" />,
+      label: "Ringkasan Eksekutif",
+      icon: <LayoutDashboard className="h-4 w-4" />,
     },
     {
       id: "reports",
-      label: "Laporan & Analitik",
+      label: "Pola Bulanan & Puncak",
       icon: <BarChart2 className="h-4 w-4" />,
     },
     {
       id: "explore",
-      label: "Eksplorasi Data",
-      icon: <Search className="h-4 w-4" />,
+      label: "Komposisi Antarmoda",
+      icon: <Layers className="h-4 w-4" />,
     },
     {
       id: "decisions",
@@ -62,13 +67,13 @@ export function DashboardSidebar({
     },
     {
       id: "alerts",
-      label: "Rule Alert & Log",
-      icon: <BellRing className="h-4 w-4" />,
+      label: "Rule Alert & Audit Log",
+      icon: <Bell className="h-4 w-4" />,
     },
     {
       id: "settings",
-      label: "Pengaturan",
-      icon: <Settings className="h-4 w-4" />,
+      label: "Sumber Data BPS",
+      icon: <Database className="h-4 w-4" />,
     },
   ];
 
@@ -78,35 +83,29 @@ export function DashboardSidebar({
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs lg:hidden transition-opacity"
           aria-hidden="true"
         />
       )}
 
-      {/* Sidebar Container - Fixed on Desktop ("fix aja diem"), Overlay Drawer on Mobile */}
+      {/* Fixed Sidebar — PT KAI Deep Navy (#1A1D4E) */}
       <aside
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-40 flex w-64 flex-col justify-between bg-[#0e261f] p-5 text-white transition-transform duration-300 ease-in-out shadow-2xl lg:shadow-none overflow-y-auto",
+          "fixed top-0 bottom-0 left-0 z-40 flex w-62 flex-col justify-between bg-[#1a1d4e] px-5 py-6 text-white transition-transform duration-300 ease-in-out shadow-2xl lg:shadow-none overflow-y-auto border-r border-[#272b66]",
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
-        <div className="flex flex-col space-y-7">
-          {/* Brand Logo Area */}
-          <div className="flex items-center justify-between">
+        <div className="flex flex-col space-y-6">
+          {/* Brand Logo Area — Official PT KAI Wordmark */}
+          <div className="flex items-center justify-between pb-4 border-b border-[#2b306e]">
             <div className="flex items-center gap-3">
-              {/* 3-Bar Chart Brand Icon */}
-              <div className="flex h-9 w-9 items-end justify-center gap-1 rounded-xl bg-[#173a30] p-1.5 border border-[#275344]">
-                <span className="h-3 w-1.5 rounded-xs bg-[#5fe0b0]" />
-                <span className="h-4.5 w-1.5 rounded-xs bg-[#2dc290]" />
-                <span className="h-6 w-1.5 rounded-xs bg-[#10755a]" />
-              </div>
-
-              <div>
-                <div className="font-extrabold tracking-tight text-white text-base leading-tight">
-                  KAI Analytics
+              <KaiLogo variant="dark" className="h-7 w-auto" />
+              <div className="border-l border-[#353b80] pl-2.5">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a5accf] leading-tight">
+                  Mobility
                 </div>
-                <div className="text-[10px] text-[#7da394] font-medium tracking-wide">
-                  Data. Insight. Impact.
+                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a5accf] leading-tight">
+                  Analytics
                 </div>
               </div>
             </div>
@@ -114,87 +113,109 @@ export function DashboardSidebar({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#173a30] text-[#7da394] hover:text-white lg:hidden"
+              aria-label="Tutup navigasi"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#252968] text-[#a5accf] hover:text-white lg:hidden"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Nav Items */}
-          <nav className="space-y-1.5">
-            {navItems.map((item) => {
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    onClose();
-                  }}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-150 text-left",
-                    isActive
-                      ? "bg-[#183a30] text-white border border-[#285747] shadow-sm"
-                      : "text-[#91b5a5] hover:bg-[#14332a] hover:text-white"
-                  )}
-                >
-                  <span className={isActive ? "text-[#5fe0b0]" : "text-[#7da394]"}>
-                    {item.icon}
-                  </span>
-                  <span className="flex-1">{item.label}</span>
-                  {item.id === "decisions" && (
-                    <span className="rounded-full bg-[#5fe0b0]/15 border border-[#5fe0b0]/30 px-1.5 py-0.5 text-[9px] font-extrabold text-[#5fe0b0]">
-                      DSS
-                    </span>
-                  )}
-                  {item.id === "alerts" && (
-                    <span className="rounded-full bg-rose-500/20 border border-rose-400/30 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-300">
-                      Rule
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Tahun Analisis Filter Box */}
-          <div className="space-y-2 pt-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#91b5a5]">
-              <Calendar className="h-3.5 w-3.5 text-[#5fe0b0]" />
-              <span>Tahun Analisis</span>
+          {/* Primary Navigation */}
+          <div className="space-y-2">
+            <div className="px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7c84b2]">
+              Menu Utama
             </div>
+
+            <nav className="space-y-1">
+              {navItems.map((item) => {
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      onClose();
+                    }}
+                    className={cn(
+                      "relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition-colors duration-150 text-left",
+                      isActive
+                        ? "bg-[#252968] font-semibold text-white"
+                        : "font-medium text-[#b4bbe0] hover:bg-[#22265e] hover:text-white"
+                    )}
+                  >
+                    {/* 3px KAI Orange active rail indicator */}
+                    {isActive && (
+                      <span
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-[#f16623]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={
+                        isActive ? "text-[#f16623]" : "text-[#858db8]"
+                      }
+                    >
+                      {item.icon}
+                    </span>
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Year Filter */}
+          <div className="space-y-2 border-t border-[#2b306e] pt-5">
+            <label
+              htmlFor="kai-year-select"
+              className="block px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7c84b2]"
+            >
+              Tahun Analisis
+            </label>
 
             <div className="relative">
               <select
+                id="kai-year-select"
                 value={compareYear}
                 onChange={(e) =>
                   setCompareYear(Number(e.target.value) as CompareYear)
                 }
-                className="w-full appearance-none rounded-xl border border-[#275344] bg-[#15362c] px-3.5 py-2.5 text-xs font-bold text-white shadow-inner outline-none transition-all hover:border-[#38705d] focus:border-[#5fe0b0] cursor-pointer"
+                className="w-full appearance-none rounded-lg border border-[#363b82] bg-[#22265e] px-3 py-2.5 text-xs font-semibold text-white outline-none transition-colors hover:border-[#4b52a8] focus:border-[#f16623] cursor-pointer"
               >
-                <option value={2026} className="bg-[#0e261f] text-white">2026</option>
-                <option value={2025} className="bg-[#0e261f] text-white">2025</option>
-                <option value={2024} className="bg-[#0e261f] text-white">2024</option>
-                <option value={2023} className="bg-[#0e261f] text-white">2023</option>
-                <option value={2022} className="bg-[#0e261f] text-white">2022</option>
-                <option value={2019} className="bg-[#0e261f] text-white">2019</option>
+                <option value={2026} className="bg-[#1a1d4e] text-white">
+                  2026 (s.d. Okt)
+                </option>
+                <option value={2025} className="bg-[#1a1d4e] text-white">
+                  2025
+                </option>
+                <option value={2024} className="bg-[#1a1d4e] text-white">
+                  2024
+                </option>
+                <option value={2023} className="bg-[#1a1d4e] text-white">
+                  2023
+                </option>
+                <option value={2022} className="bg-[#1a1d4e] text-white">
+                  2022
+                </option>
+                <option value={2019} className="bg-[#1a1d4e] text-white">
+                  2019
+                </option>
               </select>
-              <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#7da394]">
+              <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#9ea5c9]">
                 <ChevronDown className="h-3.5 w-3.5" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Sidebar Footer */}
-        <div className="border-t border-[#173a30] pt-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#91b5a5]">
-            <Info className="h-3.5 w-3.5 text-[#5fe0b0]" />
-            <span>Tentang KAI Analytics</span>
+        {/* Minimalist Corporate Footer */}
+        <div className="border-t border-[#2b306e] pt-4">
+          <div className="text-[11px] font-semibold text-[#d5d9ee]">
+            PT Kereta Api Indonesia (Persero)
           </div>
-          <div className="mt-1 text-[10px] text-[#618777]">
-            Sumber data: BPS & KAI Indonesia
+          <div className="mt-1 text-[10px] text-[#7c84b2]">
+            Sumber resmi: WebAPI BPS ID 1426
           </div>
         </div>
       </aside>

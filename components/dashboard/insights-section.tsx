@@ -9,38 +9,45 @@ import {
   TOTAL_MODES_PASSENGERS,
 } from "@/data/kai-passenger-data";
 import { formatNumber } from "@/lib/utils";
-import { Sparkles, Info, TrendingUp, ShieldAlert, Award } from "lucide-react";
 
 interface InsightsSectionProps {
   scope: DashboardScope;
 }
 
 export function InsightsSection({ scope }: InsightsSectionProps) {
-  let insights: { title: string; desc: string; icon: React.ReactNode }[] = [];
+  let insights: {
+    tag: string;
+    title: string;
+    desc: string;
+    accent: "navy" | "orange" | "red";
+  }[] = [];
 
   if (scope === "annual") {
     const p2019 = ANNUAL_DATA.find((d) => d.year === 2019)!.pass;
     const p2020 = ANNUAL_DATA.find((d) => d.year === 2020)!.pass;
     const p2026 = ANNUAL_DATA.find((d) => d.year === 2026)!.pass;
 
-    const covidDrop = ((p2020 / p2019) - 1) * 100;
-    const totalGrowth = ((p2026 / p2019) - 1) * 100;
+    const covidDrop = (p2020 / p2019 - 1) * 100;
+    const totalGrowth = (p2026 / p2019 - 1) * 100;
 
     insights = [
       {
-        title: "Pencapaian Rekor Baru 2026 (>500 Juta)",
-        desc: `Pada 2026, volume penumpang kereta api menembus angka ${formatNumber(p2026, 2)} juta, melampaui masa pra-pandemi 2019 sebesar ${formatNumber(totalGrowth, 1)}%.`,
-        icon: <Award className="h-4 w-4 text-[#145d47]" />,
+        tag: "REKOR PERTUMBUHAN",
+        title: "Volume 2026 Menembus 500 Juta",
+        desc: `Proyeksi volume penumpang kereta api 2026 mencapai ${formatNumber(p2026, 2)} juta perjalanan, melampaui tingkat pra-pandemi 2019 sebesar ${formatNumber(totalGrowth, 1)}%.`,
+        accent: "navy",
       },
       {
-        title: "Penurunan Drastis Periode Pandemi (2020–2021)",
-        desc: `Volume anjlok ${formatNumber(Math.abs(covidDrop), 1)}% pada 2020 akibat pembatasan sosial ketat, sebelum mulai bangkit secara konsisten sejak 2022.`,
-        icon: <ShieldAlert className="h-4 w-4 text-rose-500" />,
+        tag: "KONTRAKSI HISTORIS",
+        title: "Penurunan Tajam Periode Pandemi (2020–2021)",
+        desc: `Volume anjlok ${formatNumber(Math.abs(covidDrop), 1)}% pada 2020 akibat pembatasan sosial ketat dan mencapai titik terendah pada 2021 sebelum bangkit konsisten sejak 2022.`,
+        accent: "red",
       },
       {
-        title: "Ekspansi & Peningkatan Kapasitas Rel",
-        desc: "Kenaikan pesat 2024–2026 ditopang oleh elektrifikasi jalur baru, penambahan armada KRL, serta operasional jalur rel terintegrasi antarmoda.",
-        icon: <TrendingUp className="h-4 w-4 text-[#145d47]" />,
+        tag: "EKSPANSI KAPASITAS",
+        title: "Elektrifikasi & Integrasi Antarmoda",
+        desc: "Kenaikan pesat 2024–2026 ditopang elektrifikasi jalur baru, penambahan armada KRL, serta konektivitas stasiun transit dengan MRT, LRT, dan Kereta Cepat.",
+        accent: "orange",
       },
     ];
   } else if (scope === "monthly") {
@@ -49,70 +56,80 @@ export function InsightsSection({ scope }: InsightsSectionProps) {
 
     insights = [
       {
-        title: `Kapan Penumpang Paling Banyak? Puncak Tahun Berjalan di ${peak.fullName}`,
-        desc: `Pada tahun berjalan 2026 (Jan–Okt), volume penumpang tertinggi tercatat di bulan ${peak.fullName} (${formatNumber(peak.pass, 2)} juta) didorong momentum libur sekolah. (Catatan: November & Desember belum rilis).`,
-        icon: <Award className="h-4 w-4 text-[#145d47]" />,
+        tag: "PUNCAK BERJALAN",
+        title: `Puncak Tahun Berjalan di ${peak.fullName}`,
+        desc: `Pada tahun berjalan 2026 (Jan–Okt), volume tertinggi tercatat pada bulan ${peak.fullName} (${formatNumber(peak.pass, 2)} juta) didorong libur sekolah. November & Desember belum rilis.`,
+        accent: "orange",
       },
       {
-        title: "Lonjakan Musiman: Mudik Lebaran di Bulan April",
-        desc: `Bulan April (${formatNumber(MONTHLY_DATA_2026[3].pass, 2)} juta) mencatatkan lonjakan kenaikan tajam seiring arus mudik Lebaran di seluruh lintas operasional.`,
-        icon: <TrendingUp className="h-4 w-4 text-[#145d47]" />,
+        tag: "LONJAKAN MUSIMAN",
+        title: "Arus Mudik Lebaran di Bulan April",
+        desc: `Bulan April (${formatNumber(MONTHLY_DATA_2026[3].pass, 2)} juta) mencatat lonjakan tajam seiring arus mudik dan balik Lebaran di lintas Jawa & Sumatera.`,
+        accent: "navy",
       },
       {
+        tag: "FAKTOR KALENDER",
         title: `Titik Terendah di ${low.fullName}`,
-        desc: `Bulan ${low.fullName} mencatatkan volume terendah (${formatNumber(low.pass, 2)} juta) terutama dipengaruhi jumlah hari kalender yang paling sedikit (28-29 hari).`,
-        icon: <Info className="h-4 w-4 text-[#145d47]" />,
+        desc: `Bulan ${low.fullName} mencatat volume terendah (${formatNumber(low.pass, 2)} juta) karena jumlah hari kalender paling sedikit (28 hari), bukan penurunan permintaan harian.`,
+        accent: "navy",
       },
     ];
   } else {
-    // scope === "modes"
     const jabodetabek = MODES_DATA_2024[0];
     const whoosh = MODES_DATA_2024.find((m) => m.name.includes("Whoosh"));
 
     insights = [
       {
-        title: "Jabodetabek Sebagai Tulang Punggung",
-        desc: `KRL Jabodetabek menyumbang ${formatNumber((jabodetabek.pass / TOTAL_MODES_PASSENGERS) * 100, 1)}% dari total seluruh moda rel di Indonesia dengan ${formatNumber(jabodetabek.pass, 2)} juta perjalanan.`,
-        icon: <TrendingUp className="h-4 w-4 text-[#145d47]" />,
+        tag: "BEBAN UTAMA",
+        title: "KRL Jabodetabek Sebagai Tulang Punggung",
+        desc: `KRL Jabodetabek menyumbang ${formatNumber((jabodetabek.pass / TOTAL_MODES_PASSENGERS) * 100, 1)}% dari total moda rel nasional dengan ${formatNumber(jabodetabek.pass, 2)} juta perjalanan.`,
+        accent: "orange",
       },
       {
-        title: "Ekspansi Kereta Cepat & Perkotaan",
-        desc: `MRT, LRT, dan KCIC Whoosh (${formatNumber(whoosh?.pass || 6.056, 2)} juta) mempercepat transisi gaya hidup komuter modern antar-kota dan urban.`,
-        icon: <Sparkles className="h-4 w-4 text-[#145d47]" />,
+        tag: "MODA PERKOTAAN BARU",
+        title: "Ekspansi MRT, LRT & Kereta Cepat",
+        desc: `MRT, LRT, dan KCIC Whoosh (${formatNumber(whoosh?.pass || 6.056, 2)} juta) mempercepat peralihan mobilitas perkotaan dan antarkota ke transportasi rel.`,
+        accent: "navy",
       },
       {
-        title: "Integrasi Antarmoda Modern",
-        desc: "Konektivitas stasiun sentral (Manggarai, Halim, Sudirman) mempermudah perpindahan penumpang antarkereta konvensional, MRT, LRT, dan Kereta Cepat.",
-        icon: <Info className="h-4 w-4 text-[#145d47]" />,
+        tag: "INTERMODALITAS",
+        title: "Konektivitas Stasiun Sentral",
+        desc: "Integrasi fisik dan tarif di stasiun sentral (Manggarai, Halim, Sudirman) mempermudah perpindahan penumpang antarmoda rel.",
+        accent: "navy",
       },
     ];
   }
 
   return (
     <section className="space-y-3">
-      <div className="flex items-center gap-2">
-        <Sparkles className="h-4 w-4 text-[#145d47]" />
-        <h2 className="text-base font-bold tracking-tight text-slate-900">
-          Insight yang Dapat Dibaca dari Dashboard
+      <div>
+        <h2 className="text-[15px] font-bold tracking-tight text-[#111827]">
+          Ringkasan Temuan Utama (Key Insights)
         </h2>
+        <p className="text-xs text-[#6b7280]">
+          Interpretasi otomatis berdasarkan dataset aktif yang ditampilkan.
+        </p>
       </div>
-      <p className="text-xs text-slate-500">
-        Interpretasi otomatis berdasarkan dataset yang sedang aktif ditampilkan.
-      </p>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {insights.map((item, idx) => (
           <div
             key={idx}
-            className="flex flex-col rounded-2xl border border-slate-200/80 border-l-4 border-l-[#145d47] bg-white p-4.5 shadow-xs transition-all duration-300 hover:shadow-sm"
+            className={`rounded-xl border border-[#e2e6f0] border-l-[3px] bg-white p-4.5 ${
+              item.accent === "orange"
+                ? "border-l-[#f16623]"
+                : item.accent === "red"
+                ? "border-l-[#dc2626]"
+                : "border-l-[#2d2a70]"
+            }`}
           >
-            <div className="flex items-center gap-2 font-bold text-slate-900 text-xs sm:text-sm">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#e8f5ef] text-[#145d47]">
-                {item.icon}
-              </span>
-              <span>{item.title}</span>
+            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">
+              {item.tag}
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+            <h3 className="mt-1 text-sm font-bold text-[#111827]">
+              {item.title}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#4b5563]">
               {item.desc}
             </p>
           </div>
